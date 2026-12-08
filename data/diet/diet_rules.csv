@@ -1,50 +1,49 @@
 profile_code,rule_type,target_value,note
-VEGETARIAN,EXCLUDE_CATEGORY,EGG_MEAT_FISH,Excludes eggs, poultry, meat, and seafood
-VEGETARIAN,EXCLUDE_ALLERGEN_TAG,egg,Safety rule for egg-tagged ingredients
-VEGETARIAN,EXCLUDE_ALLERGEN_TAG,fish,Safety rule for fish-tagged ingredients
-VEGETARIAN,EXCLUDE_ALLERGEN_TAG,shellfish,Safety rule for shellfish-tagged ingredients
-EGGETARIAN,EXCLUDE_INGREDIENT,chicken,Excludes poultry
-EGGETARIAN,EXCLUDE_INGREDIENT,mutton,Excludes red meat
-EGGETARIAN,EXCLUDE_INGREDIENT,fish,Excludes fish
-EGGETARIAN,EXCLUDE_INGREDIENT,prawns,Excludes prawns/shellfish
-EGGETARIAN,EXCLUDE_ALLERGEN_TAG,fish,Safety rule for fish-tagged ingredients
-EGGETARIAN,EXCLUDE_ALLERGEN_TAG,shellfish,Safety rule for shellfish-tagged ingredients
-VEGAN,EXCLUDE_CATEGORY,EGG_MEAT_FISH,Excludes eggs, meat, and seafood
-VEGAN,EXCLUDE_CATEGORY,DAIRY,Excludes milk, curd, paneer, butter, and dairy items
-VEGAN,EXCLUDE_ALLERGEN_TAG,dairy,Safety rule for dairy-tagged ingredients such as ghee
-VEGAN,EXCLUDE_ALLERGEN_TAG,egg,Safety rule for egg-tagged ingredients
-VEGAN,EXCLUDE_INGREDIENT,ghee,Clarified butter is dairy-derived
-VEGAN,EXCLUDE_INGREDIENT,honey,Excludes bee honey
-JAIN_STRICT,EXCLUDE_CATEGORY,EGG_MEAT_FISH,Excludes eggs, meat, and seafood
-JAIN_STRICT,EXCLUDE_ALLERGEN_TAG,egg,Safety rule for egg-tagged ingredients
-JAIN_STRICT,EXCLUDE_INGREDIENT,onion,Underground bulb excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,garlic,Underground bulb excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,potato,Underground tuber excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,ginger,Underground rhizome excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,carrot,Underground root excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,radish,Underground root excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,beetroot,Underground root excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,sweet potato,Underground tuber excluded
-JAIN_STRICT,EXCLUDE_INGREDIENT,curd,Fermented dairy excluded in strict Jain practice
-JAIN_STRICT,EXCLUDE_INGREDIENT,honey,Excludes honey
-JAIN_STRICT,EXCLUDE_METHOD,ferment,Excludes fermented preparations
-JAIN_NO_ROOT_VEG,EXCLUDE_CATEGORY,EGG_MEAT_FISH,Excludes eggs, meat, and seafood
-JAIN_NO_ROOT_VEG,EXCLUDE_ALLERGEN_TAG,egg,Safety rule for egg-tagged ingredients
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,onion,Underground bulb excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,garlic,Underground bulb excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,potato,Underground tuber excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,ginger,Underground rhizome excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,carrot,Underground root excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,radish,Underground root excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,beetroot,Underground root excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,sweet potato,Underground tuber excluded
-JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,honey,Excludes honey
-JAIN_NO_ONION_GARLIC,EXCLUDE_CATEGORY,EGG_MEAT_FISH,Excludes eggs, meat, and seafood
-JAIN_NO_ONION_GARLIC,EXCLUDE_ALLERGEN_TAG,egg,Safety rule for egg-tagged ingredients
-JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,onion,Excludes onion
-JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,garlic,Excludes garlic
-JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,shallot,Excludes shallots
-JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,spring onion,Excludes spring onion
-JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,leek,Excludes leek
-JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,honey,Excludes honey
-
+VEGETARIAN,EXCLUDE_CATEGORY,EGG_MEAT_FISH,"Excludes eggs, poultry, meat, and seafood"
+VEGETARIAN,EXCLUDE_ALLERGEN_TAG,egg,"Safety rule for egg-tagged ingredients"
+VEGETARIAN,EXCLUDE_ALLERGEN_TAG,fish,"Safety rule for fish-tagged ingredients"
+VEGETARIAN,EXCLUDE_ALLERGEN_TAG,shellfish,"Safety rule for shellfish-tagged ingredients"
+EGGETARIAN,EXCLUDE_INGREDIENT,chicken,"Excludes poultry"
+EGGETARIAN,EXCLUDE_INGREDIENT,mutton,"Excludes red meat"
+EGGETARIAN,EXCLUDE_INGREDIENT,fish,"Excludes fish"
+EGGETARIAN,EXCLUDE_INGREDIENT,prawns,"Excludes prawns/shellfish"
+EGGETARIAN,EXCLUDE_ALLERGEN_TAG,fish,"Safety rule for fish-tagged ingredients"
+EGGETARIAN,EXCLUDE_ALLERGEN_TAG,shellfish,"Safety rule for shellfish-tagged ingredients"
+VEGAN,EXCLUDE_CATEGORY,EGG_MEAT_FISH,"Excludes eggs, meat, and seafood"
+VEGAN,EXCLUDE_CATEGORY,DAIRY,"Excludes milk, curd, paneer, butter, and dairy items"
+VEGAN,EXCLUDE_ALLERGEN_TAG,dairy,"Safety rule for dairy-tagged ingredients such as ghee"
+VEGAN,EXCLUDE_ALLERGEN_TAG,egg,"Safety rule for egg-tagged ingredients"
+VEGAN,EXCLUDE_INGREDIENT,ghee,"Clarified butter is dairy-derived"
+VEGAN,EXCLUDE_INGREDIENT,honey,"Excludes bee honey"
+JAIN_STRICT,EXCLUDE_CATEGORY,EGG_MEAT_FISH,"Excludes eggs, meat, and seafood"
+JAIN_STRICT,EXCLUDE_ALLERGEN_TAG,egg,"Safety rule for egg-tagged ingredients"
+JAIN_STRICT,EXCLUDE_INGREDIENT,onion,"Underground bulb excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,garlic,"Underground bulb excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,potato,"Underground tuber excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,ginger,"Underground rhizome excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,carrot,"Underground root excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,radish,"Underground root excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,beetroot,"Underground root excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,sweet potato,"Underground tuber excluded"
+JAIN_STRICT,EXCLUDE_INGREDIENT,curd,"Fermented dairy excluded in strict Jain practice"
+JAIN_STRICT,EXCLUDE_INGREDIENT,honey,"Excludes honey"
+JAIN_STRICT,EXCLUDE_METHOD,ferment,"Excludes fermented preparations"
+JAIN_NO_ROOT_VEG,EXCLUDE_CATEGORY,EGG_MEAT_FISH,"Excludes eggs, meat, and seafood"
+JAIN_NO_ROOT_VEG,EXCLUDE_ALLERGEN_TAG,egg,"Safety rule for egg-tagged ingredients"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,onion,"Underground bulb excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,garlic,"Underground bulb excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,potato,"Underground tuber excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,ginger,"Underground rhizome excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,carrot,"Underground root excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,radish,"Underground root excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,beetroot,"Underground root excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,sweet potato,"Underground tuber excluded"
+JAIN_NO_ROOT_VEG,EXCLUDE_INGREDIENT,honey,"Excludes honey"
+JAIN_NO_ONION_GARLIC,EXCLUDE_CATEGORY,EGG_MEAT_FISH,"Excludes eggs, meat, and seafood"
+JAIN_NO_ONION_GARLIC,EXCLUDE_ALLERGEN_TAG,egg,"Safety rule for egg-tagged ingredients"
+JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,onion,"Excludes onion"
+JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,garlic,"Excludes garlic"
+JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,shallot,"Excludes shallots"
+JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,spring onion,"Excludes spring onion"
+JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,leek,"Excludes leek"
+JAIN_NO_ONION_GARLIC,EXCLUDE_INGREDIENT,honey,"Excludes honey"

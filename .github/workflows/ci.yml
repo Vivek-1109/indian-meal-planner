@@ -102,8 +102,9 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npm run test:e2e
-          CHROME_PATH="$(npx playwright install --dry-run chromium >/dev/null 2>&1 || true; which chromium || find ~/.cache/ms-playwright -name chrome -type f | head -n1)" \
-          npx --yes lighthouse "$LIGHTHOUSE_URL" --only-categories=accessibility --output=json --quiet --chrome-flags="--headless --no-sandbox --disable-gpu" > lh.json
+          CHROME_BIN="$(find "$HOME/.cache/ms-playwright" -type f -name chrome 2>/dev/null | head -n1)"
+          if [ -z "$CHROME_BIN" ]; then CHROME_BIN="$(command -v google-chrome || command -v chromium || true)"; fi
+          CHROME_PATH="$CHROME_BIN" npx --yes lighthouse "$LIGHTHOUSE_URL" --only-categories=accessibility --output=json --quiet --chrome-flags="--headless --no-sandbox --disable-gpu" > lh.json
           node -e 'const r=require("./lh.json"); const s=Math.round((r.categories.accessibility.score||0)*100); console.log("Lighthouse A11y:", s); if(s<90) process.exit(1);'
 
       - name: Tear down Docker Compose stack
