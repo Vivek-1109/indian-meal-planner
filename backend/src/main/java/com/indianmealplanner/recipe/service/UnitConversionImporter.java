@@ -12,7 +12,6 @@ import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.util.Optional;
 import java.util.Set;
-import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,7 +47,7 @@ public class UnitConversionImporter {
         ImportRunService.UnmappedAccumulator unmappedItems =
                 new ImportRunService.UnmappedAccumulator("UNIT_CONVERSION");
 
-        try (CSVParser parser = CsvUtils.openCsv(csvPath, REQUIRED_COLUMNS)) {
+        try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(csvPath, REQUIRED_COLUMNS)) {
             for (CSVRecord record : parser) {
                 read++;
                 String ingredientRaw = CsvUtils.requireText(record, "ingredient_name");

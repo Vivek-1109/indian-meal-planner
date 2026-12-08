@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
-import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,7 +41,7 @@ public class MarkupConfigImporter {
         int inserted = 0;
         int skipped = 0;
 
-        try (CSVParser parser = CsvUtils.openCsv(csvPath, COLUMNS)) {
+        try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(csvPath, COLUMNS)) {
             for (CSVRecord record : parser) {
                 read++;
                 IngredientCategory category = parseCategory(record);

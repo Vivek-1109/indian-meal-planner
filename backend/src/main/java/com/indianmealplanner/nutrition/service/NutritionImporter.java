@@ -20,7 +20,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -73,7 +72,7 @@ public class NutritionImporter {
             Map<String, MappedIfctEntry> mappings = loadMappings(mappingCsv);
             Map<String, NutrientDefinition> nutrientsByCode = loadNutrientsByLowerCode();
 
-            try (CSVParser parser = CsvUtils.openCsv(ifctFoodsCsv, FOOD_COLUMNS)) {
+            try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(ifctFoodsCsv, FOOD_COLUMNS)) {
                 List<String> nutrientHeaders = parser.getHeaderMap().keySet().stream()
                         .filter(h -> nutrientsByCode.containsKey(h.trim().toLowerCase(Locale.ROOT)))
                         .toList();
@@ -149,7 +148,7 @@ public class NutritionImporter {
 
     private Map<String, MappedIfctEntry> loadMappings(Path mappingCsv) throws Exception {
         Map<String, MappedIfctEntry> mappings = new HashMap<>();
-        try (CSVParser parser = CsvUtils.openCsv(mappingCsv, MAPPING_COLUMNS)) {
+        try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(mappingCsv, MAPPING_COLUMNS)) {
             for (CSVRecord record : parser) {
                 String ifctCode = CsvUtils.requireText(record, "ifct_code");
                 String ingredientName = Ingredient.normalizeName(CsvUtils.requireText(record, "ingredient_name"));

@@ -1,53 +1,113 @@
 package com.indianmealplanner.dietary;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.indianmealplanner.common.ingestion.CsvUtils;
+import com.indianmealplanner.common.ingestion.ImportCounts;
+import com.indianmealplanner.common.ingestion.ImportRun;
+import com.indianmealplanner.common.ingestion.ImportRunService;
+import com.indianmealplanner.dietary.model.DietProfile;
+import com.indianmealplanner.dietary.repository.DietProfileRepository;
+import com.indianmealplanner.dietary.repository.DietRuleRepository;
+import com.indianmealplanner.dietary.repository.MealTemplateRepository;
+import com.indianmealplanner.dietary.service.DietarySeedImporter;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
-import org.apache.commons.csv.CSVParser;
+import java.util.stream.Stream;
 import org.apache.commons.csv.CSVRecord;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Fast unit test (no Docker) validating every shipped CSV under ../data/ through the real importers' parser.
+ */
 class DietarySeedCsvValidationTest {
 
     @Test
-    void repositoryDietAndTemplateCsvFilesHaveExactColumnAlignment() throws Exception {
+    void allShippedDataCsvsLoadCleanlyThroughRealImportersWithoutDocker() throws Exception {
         Path dataDir = Path.of("../data");
-
-        try (CSVParser profiles = CsvUtils.openCsv(
+        List<Path> shippedCsvs;
+        try (Stream<Path> walk = Files.walk(dataDir)) {
+            shippedCsvs = walk.filter(p -> p.toString().endsWith(".csv")).sorted().toList();
+        }
+        assertThat(shippedCsvs).containsExactlyInAnyOrder(
                 dataDir.resolve("diet/diet_profiles.csv"),
-                Set.of("code", "name", "description", "is_system"))) {
-            int rows = 0;
-            for (CSVRecord record : profiles) {
-                rows++;
-                assertThat(record.size()).isEqualTo(4);
-                CsvUtils.requireStrictBoolean(record, "is_system");
-            }
-            assertThat(rows).isEqualTo(7);
-        }
-
-        try (CSVParser rules = CsvUtils.openCsv(
                 dataDir.resolve("diet/diet_rules.csv"),
-                Set.of("profile_code", "rule_type", "target_value", "note"))) {
-            int rows = 0;
-            for (CSVRecord record : rules) {
-                rows++;
-                assertThat(record.size()).isEqualTo(4);
-            }
-            assertThat(rows).isGreaterThan(30);
-        }
+                dataDir.resolve("meal_templates.csv"));
 
-        try (CSVParser templates = CsvUtils.openCsv(
-                dataDir.resolve("meal_templates.csv"),
-                Set.of("slot", "role", "position", "is_required"))) {
-            int rows = 0;
-            for (CSVRecord record : templates) {
-                rows++;
-                assertThat(record.size()).isEqualTo(4);
-                CsvUtils.requireStrictBoolean(record, "is_required");
+        // Exercise real DietarySeedImporter parsing & validation end-to-end without DB/Docker
+        DietProfileRepository profileRepo = mock(DietProfileRepository.class);
+        DietRuleRepository ruleRepo = mock(DietRuleRepository.class);
+        MealTemplateRepository templateRepo = mock(MealTemplateRepository.class);
+        ImportRunService runService = mock(ImportRunService.class);
+
+        when(runService.startRun(anyString(), anyString())).thenAnswer(inv -> {
+            ImportRun r = new ImportRun(inv.getArgument(0), inv.getArgument(1), Instant.now());
+            return r;
+        });
+        when(runService.completeRun(any(), any(), anyList())).thenAnswer(inv -> {
+            ImportCounts counts = inv.getArgument(1);
+            ImportRun r = new ImportRun("test", "test", Instant.now());
+            r.markSucceeded(Instant.now(), counts);
+            return r;
+        });
+
+        Map<String, DietProfile> savedProfiles = new HashMap<>();
+        when(profileRepo.findByCode(anyString())).thenAnswer(inv -> Optional.ofNullable(savedProfiles.get(inv.getArgument(0))));
+        when(profileRepo.save(any(DietProfile.class))).thenAnswer(inv -> {
+            DietProfile p = inv.getArgument(0);
+            savedProfiles.put(p.getCode(), p);
+            return p;
+        });
+        when(ruleRepo.existsByDietProfileIdAndRuleTypeAndTargetValueIgnoreCase(any(), any(), anyString()))
+                .thenReturn(false);
+        when(ruleRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(templateRepo.findBySlotAndRole(any(), any())).thenReturn(Optional.empty());
+        when(templateRepo.save(any())).thenAnswer(inv -> inv.getArgument(0));
+
+        DietarySeedImporter importer = new DietarySeedImporter(profileRepo, ruleRepo, templateRepo, runService);
+
+        ImportRun profilesRun = importer.importDietProfiles(dataDir.resolve("diet/diet_profiles.csv"));
+        assertThat(profilesRun.getRowsRead()).isEqualTo(7);
+        assertThat(profilesRun.getRowsInserted()).isEqualTo(7);
+        assertThat(profilesRun.getRowsUnmapped()).isZero();
+
+        ImportRun rulesRun = importer.importDietRules(dataDir.resolve("diet/diet_rules.csv"));
+        assertThat(rulesRun.getRowsRead()).isEqualTo(49);
+        assertThat(rulesRun.getRowsInserted()).isEqualTo(49);
+        assertThat(rulesRun.getRowsUnmapped()).isZero();
+
+        ImportRun templatesRun = importer.importMealTemplates(dataDir.resolve("meal_templates.csv"));
+        assertThat(templatesRun.getRowsRead()).isEqualTo(10);
+        assertThat(templatesRun.getRowsInserted()).isEqualTo(10);
+        assertThat(templatesRun.getRowsUnmapped()).isZero();
+
+        // Also assert zero unquoted column splits on every CSV in data/ directly via CsvUtils
+        for (Path csv : shippedCsvs) {
+            try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(csv, Set.of())) {
+                int count = 0;
+                for (CSVRecord record : parser) {
+                    count++;
+                    assertThat(record.isConsistent()).isTrue();
+                }
+                assertThat(count).isPositive();
             }
-            assertThat(rows).isGreaterThan(5);
         }
+        assertThat(savedProfiles).containsKeys(
+                "VEGETARIAN", "EGGETARIAN", "VEGAN", "NON_VEGETARIAN",
+                "JAIN_STRICT", "JAIN_NO_ROOT_VEG", "JAIN_NO_ONION_GARLIC");
+        // Verify quoted field content stayed intact rather than splitting at commas
+        assertThat(savedProfiles.get("VEGETARIAN").getDescription())
+                .isEqualTo("Excludes meat, poultry, fish, and eggs; includes dairy.");
     }
 }

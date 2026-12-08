@@ -20,7 +20,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -72,7 +71,7 @@ public class RetailCsvImporter {
         ImportRunService.UnmappedAccumulator unmappedItems =
                 new ImportRunService.UnmappedAccumulator(PriceSourceType.GOVT_RETAIL.name());
 
-        try (CSVParser parser = CsvUtils.openCsv(csvPath, REQUIRED_COLUMNS)) {
+        try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(csvPath, REQUIRED_COLUMNS)) {
             for (CSVRecord record : parser) {
                 read++;
                 String commodity = CsvUtils.requireText(record, "commodity");

@@ -341,7 +341,7 @@ test("complete mobile flow: register, onboard, generate, swap, save, grocery tic
   await page.getByLabel(/password/i).fill("E2eSecretPass1!");
   await page.getByRole("button", { name: /create account/i }).click();
 
-  // New user either navigates directly to onboarding or creates first household
+  await page.waitForURL(/\/(onboarding)?$/, { timeout: 15_000 });
   if (!page.url().includes("/onboarding")) {
     await page.goto("/onboarding");
   }
@@ -352,9 +352,18 @@ test("complete mobile flow: register, onboard, generate, swap, save, grocery tic
   await page.getByRole("button", { name: /save & continue/i }).click();
 
   // Step 2: Members -> Step 3: Diet -> Step 4: Cooking Prefs -> Step 5: Monthly Budget
+  await expect(page.getByRole("heading", { name: /household members/i })).toBeVisible();
   await page.getByRole("button", { name: /save & continue/i }).click();
+
+  await expect(page.getByText(/safety notice: allergen metadata/i)).toBeVisible();
   await page.getByRole("button", { name: /save & continue/i }).click();
+
+  await expect(page.getByLabel(/max repeats per window/i)).toBeVisible();
+  await page.getByLabel(/max repeats per window/i).fill("6");
   await page.getByRole("button", { name: /save & continue/i }).click();
+
+  await expect(page.getByLabel(/total monthly budget/i)).toBeVisible();
+  await page.getByLabel(/total monthly budget/i).fill("12000");
   await page.getByRole("button", { name: /finish & go to dashboard/i }).click();
 
   await expect(page.getByRole("heading", { name: /monthly budget ledger/i })).toBeVisible();

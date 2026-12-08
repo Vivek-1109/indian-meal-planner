@@ -19,7 +19,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -69,7 +68,7 @@ public class UsdaNutritionImporter {
             Map<String, NutrientDefinition> nutrientsByCode = nutrientDefinitionRepository.findAll().stream()
                     .collect(Collectors.toMap(NutrientDefinition::getCode, d -> d));
 
-            try (CSVParser parser = CsvUtils.openCsv(mappingCsv, MAPPING_COLUMNS)) {
+            try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(mappingCsv, MAPPING_COLUMNS)) {
                 for (CSVRecord record : parser) {
                     read++;
                     String fdcId = CsvUtils.requireText(record, "fdc_id");

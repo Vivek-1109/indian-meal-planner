@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
-import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -57,7 +56,7 @@ public class DietarySeedImporter {
         int inserted = 0;
         int skipped = 0;
 
-        try (CSVParser parser = CsvUtils.openCsv(csvPath, PROFILE_COLUMNS)) {
+        try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(csvPath, PROFILE_COLUMNS)) {
             for (CSVRecord record : parser) {
                 read++;
                 String code = DietProfile.normalizeCode(CsvUtils.requireText(record, "code"));
@@ -89,7 +88,7 @@ public class DietarySeedImporter {
         int unmapped = 0;
         ImportRunService.UnmappedAccumulator unmappedItems = new ImportRunService.UnmappedAccumulator("DIET_RULE");
 
-        try (CSVParser parser = CsvUtils.openCsv(csvPath, RULE_COLUMNS)) {
+        try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(csvPath, RULE_COLUMNS)) {
             for (CSVRecord record : parser) {
                 read++;
                 String profileCode = DietProfile.normalizeCode(CsvUtils.requireText(record, "profile_code"));
@@ -128,7 +127,7 @@ public class DietarySeedImporter {
         int inserted = 0;
         int skipped = 0;
 
-        try (CSVParser parser = CsvUtils.openCsv(csvPath, TEMPLATE_COLUMNS)) {
+        try (CsvUtils.ValidatedCsvParser parser = CsvUtils.openCsv(csvPath, TEMPLATE_COLUMNS)) {
             for (CSVRecord record : parser) {
                 read++;
                 MealType slot = MealType.valueOf(CsvUtils.requireText(record, "slot").toUpperCase(Locale.ROOT));
