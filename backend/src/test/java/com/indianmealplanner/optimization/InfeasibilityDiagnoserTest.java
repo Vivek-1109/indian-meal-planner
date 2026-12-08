@@ -89,6 +89,7 @@ class InfeasibilityDiagnoserTest {
 
         InfeasibilityDiagnosis diag = diagnoser.diagnose(input, props, List.of());
         assertThat(diag.bindingConstraints()).contains("max_repeats_per_window");
+        assertThat(diag.unfillableSlots()).contains("LUNCH:SABZI");
         assertThat(diag.suggestedFixes()).anyMatch(s -> s.contains("maxRepeatsPerWindow"));
     }
 

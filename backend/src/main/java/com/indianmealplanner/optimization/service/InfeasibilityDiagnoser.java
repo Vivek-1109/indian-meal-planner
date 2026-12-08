@@ -10,6 +10,7 @@ import com.indianmealplanner.optimization.service.PlanModelBuilder.ModelBuildOpt
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.springframework.stereotype.Component;
 
@@ -148,12 +149,46 @@ public class InfeasibilityDiagnoser {
             suggestions.add("Review role bottlenecks where strict member diet/allergy rules narrowed candidates");
         }
 
+        List<String> unfillableByCapacity = binding.contains("max_repeats_per_window")
+                ? findRepeatStarvedSlots(input)
+                : List.of();
+
         return new InfeasibilityDiagnosis(
                 estimatedShortfall,
-                List.of(),
+                unfillableByCapacity,
                 roleBottlenecks,
                 List.copyOf(binding),
                 suggestions);
+    }
+
+    private static List<String> findRepeatStarvedSlots(OptimizationInput input) {
+        if (input.maxRepeatsPerWindow() <= 0) {
+            return List.of();
+        }
+        Map<com.indianmealplanner.recipe.model.RecipeRole, Long> roleDemand = new java.util.EnumMap<>(
+                com.indianmealplanner.recipe.model.RecipeRole.class);
+        for (OptimizationInput.SlotDayRole slot : input.slots()) {
+            if (slot.required()) {
+                roleDemand.merge(slot.role(), 1L, Long::sum);
+            }
+        }
+        Map<com.indianmealplanner.recipe.model.RecipeRole, Long> roleSupply = new java.util.EnumMap<>(
+                com.indianmealplanner.recipe.model.RecipeRole.class);
+        for (OptimizationInput.CandidateRecipe cand : input.candidates()) {
+            roleSupply.merge(cand.role(), 1L, Long::sum);
+        }
+        Set<String> starved = new LinkedHashSet<>();
+        for (OptimizationInput.SlotDayRole slot : input.slots()) {
+            if (!slot.required()) {
+                continue;
+            }
+            long demand = roleDemand.getOrDefault(slot.role(), 0L);
+            long capacity = roleSupply.getOrDefault(slot.role(), 0L) * input.maxRepeatsPerWindow();
+            if (capacity < demand) {
+                starved.add(slot.slot().name() + ":" + slot.role().name());
+            }
+        }
+        return List.copyOf(starved);
     }
 
     private InfeasibilityDiagnosis diagnoseUnfillablePool(
