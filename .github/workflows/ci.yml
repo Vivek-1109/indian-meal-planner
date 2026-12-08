@@ -18,11 +18,22 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
+
+      - name: Warm Maven cache with 429 retry
+        run: |
+          for attempt in 1 2 3; do
+            if mvn -B -Dmaven.artifact.threads=2 dependency:go-offline; then
+              exit 0
+            fi
+            echo "dependency:go-offline attempt $attempt failed; retrying in 20s..."
+            sleep 20
+          done
+          exit 1
 
       - name: Run unit and Testcontainers integration tests
         run: mvn -B verify
