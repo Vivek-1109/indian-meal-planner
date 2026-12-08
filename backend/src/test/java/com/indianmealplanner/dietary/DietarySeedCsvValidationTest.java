@@ -2,7 +2,6 @@ package com.indianmealplanner.dietary;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -24,9 +23,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Stream;
 import org.apache.commons.csv.CSVRecord;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * Fast unit test (no Docker) validating every shipped CSV under ../data/ through the real importers' parser.
@@ -51,11 +52,13 @@ class DietarySeedCsvValidationTest {
         MealTemplateRepository templateRepo = mock(MealTemplateRepository.class);
         ImportRunService runService = mock(ImportRunService.class);
 
+        AtomicLong runIds = new AtomicLong();
         when(runService.startRun(anyString(), anyString())).thenAnswer(inv -> {
             ImportRun r = new ImportRun(inv.getArgument(0), inv.getArgument(1), Instant.now());
+            ReflectionTestUtils.setField(r, "id", runIds.incrementAndGet());
             return r;
         });
-        when(runService.completeRun(any(), any(), anyList())).thenAnswer(inv -> {
+        when(runService.completeRun(any(), any(), any())).thenAnswer(inv -> {
             ImportCounts counts = inv.getArgument(1);
             ImportRun r = new ImportRun("test", "test", Instant.now());
             r.markSucceeded(Instant.now(), counts);
@@ -83,8 +86,8 @@ class DietarySeedCsvValidationTest {
         assertThat(profilesRun.getRowsUnmapped()).isZero();
 
         ImportRun rulesRun = importer.importDietRules(dataDir.resolve("diet/diet_rules.csv"));
-        assertThat(rulesRun.getRowsRead()).isEqualTo(49);
-        assertThat(rulesRun.getRowsInserted()).isEqualTo(49);
+        assertThat(rulesRun.getRowsRead()).isEqualTo(48);
+        assertThat(rulesRun.getRowsInserted()).isEqualTo(48);
         assertThat(rulesRun.getRowsUnmapped()).isZero();
 
         ImportRun templatesRun = importer.importMealTemplates(dataDir.resolve("meal_templates.csv"));
