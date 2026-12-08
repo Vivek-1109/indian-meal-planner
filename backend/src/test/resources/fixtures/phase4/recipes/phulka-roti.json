@@ -1,0 +1,22 @@
+{
+  "slug": "phulka-roti",
+  "name": "Phulka Roti",
+  "role": "STAPLE",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 10,
+  "cook_min": 15,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["knead", "roast"],
+  "equipment": ["tawa"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "whole wheat flour", "quantity": 300, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 5, "unit": "g", "optional": false }
+  ],
+  "steps": ["Knead flour with warm water.", "Roll into thin rounds.", "Roast on tawa until puffed."]
+}
+

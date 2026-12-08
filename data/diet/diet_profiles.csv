@@ -1,0 +1,9 @@
+code,name,description,is_system
+VEGETARIAN,Vegetarian,Excludes meat, poultry, fish, and eggs; includes dairy.,true
+EGGETARIAN,Eggetarian,Vegetarian diet that includes eggs.,true
+VEGAN,Vegan,Excludes all animal-derived products including dairy, eggs, meat, fish, and honey.,true
+NON_VEGETARIAN,Non-Vegetarian,No dietary category exclusions by default.,true
+JAIN_STRICT,Jain (Strict),Excludes meat/eggs, root/underground vegetables, fermented foods, and honey.,true
+JAIN_NO_ROOT_VEG,Jain (No Root Vegetables),Excludes meat/eggs and underground/root vegetables; allows curd and fermented batters.,true
+JAIN_NO_ONION_GARLIC,Jain / Sattvic (No Onion or Garlic),Excludes meat/eggs, onion, garlic, and shallots; allows potatoes and ginger.,true
+

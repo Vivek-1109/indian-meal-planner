@@ -1,0 +1,11 @@
+name,category,base_unit,density_g_per_ml,edible_yield_pct,is_staple,is_perishable,shelf_life_days,allergen_tags,allergen_data_complete
+onion,VEGETABLE,GRAM,,90,false,true,14,,true
+tomato,VEGETABLE,GRAM,,98,false,true,7,,true
+potato,VEGETABLE,GRAM,,85,false,true,21,,true
+toor dal,PULSE_DAL,GRAM,,100,true,false,,,true
+cumin seeds,SPICE_HERB,GRAM,,100,true,false,,,true
+paneer,DAIRY,GRAM,,100,false,true,5,dairy,true
+mustard oil,OIL_FAT,MILLILITER,0.9100,100,true,false,,,true
+rolled oats,GRAIN,GRAM,,100,true,false,,,true
+fenugreek leaves,VEGETABLE,GRAM,,80,false,true,3,,false
+

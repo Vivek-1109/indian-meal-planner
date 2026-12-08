@@ -1,0 +1,6 @@
+ifct_code,food_name,preparation_state,energy_kcal,protein_g,carb_g,fat_g,fiber_g,calcium_mg,iron_mg
+D001,Onion big,RAW,48.0,1.2,10.2,0.1,1.8,21.0,0.4
+D002,Tomato ripe hybrid,RAW,19.0,0.9,3.2,0.2,1.5,10.0,0.3
+B014,Red gram dal,RAW,330.0,21.7,55.2,1.6,9.1,71.0,3.9
+Z999,Unmapped wild herb,RAW,30.0,2.0,4.0,0.5,2.0,50.0,1.2
+

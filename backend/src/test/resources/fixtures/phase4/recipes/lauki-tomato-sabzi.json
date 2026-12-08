@@ -1,0 +1,24 @@
+{
+  "slug": "lauki-tomato-sabzi",
+  "name": "Lauki Tomato Sabzi",
+  "role": "SABZI",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 10,
+  "cook_min": 18,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["saute", "simmer"],
+  "equipment": ["pan"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "bottle gourd", "quantity": 400, "unit": "g", "optional": false },
+    { "ingredient": "tomato", "quantity": 100, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 10, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 3, "unit": "g", "optional": false }
+  ],
+  "steps": ["Peel and cube bottle gourd.", "Temper cumin in oil and saute tomato.", "Simmer bottle gourd until tender."]
+}
+

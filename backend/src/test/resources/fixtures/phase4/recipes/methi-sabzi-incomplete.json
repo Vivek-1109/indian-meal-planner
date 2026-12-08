@@ -1,0 +1,22 @@
+{
+  "slug": "methi-sabzi-incomplete",
+  "name": "Simple Methi Sabzi",
+  "role": "SABZI",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 10,
+  "cook_min": 12,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["saute"],
+  "equipment": ["pan"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "fenugreek leaves", "quantity": 300, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 10, "unit": "g", "optional": false }
+  ],
+  "steps": ["Wash and chop fenugreek leaves.", "Heat oil in pan.", "Saute leaves until tender."]
+}
+

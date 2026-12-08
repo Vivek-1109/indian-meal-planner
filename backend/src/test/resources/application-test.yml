@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+app:
+  jwt:
+    secret: test-only-secret-key-for-integration-tests-32-plus-bytes
+    expiration-seconds: 3600
+    issuer: indian-meal-planner-test
+  planning:
+    optimizer:
+      num-workers: 1
+      random-seed: 42
+

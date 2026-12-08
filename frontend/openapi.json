@@ -1,0 +1,4392 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "Indian Meal Planner API",
+    "description" : "Budget-aware, diet-safe meal planning and grocery list API",
+    "version" : "v1"
+  },
+  "servers" : [ {
+    "url" : "http://localhost",
+    "description" : "Generated server url"
+  } ],
+  "tags" : [ {
+    "name" : "Dietary",
+    "description" : "Diet profiles, member rules, allergies, and household preferences"
+  }, {
+    "name" : "Meal Plans",
+    "description" : "Budget-aware, diet-safe meal planning and grocery list APIs"
+  }, {
+    "name" : "Auth",
+    "description" : "Registration and login endpoints"
+  }, {
+    "name" : "Prices",
+    "description" : "Deterministic ingredient planning price selection"
+  }, {
+    "name" : "Users",
+    "description" : "Authenticated user account endpoints"
+  }, {
+    "name" : "Ingredients",
+    "description" : "Canonical ingredient and alias search"
+  }, {
+    "name" : "Households",
+    "description" : "Household creation and member management endpoints"
+  }, {
+    "name" : "Budgets",
+    "description" : "Monthly household food budget ledger"
+  }, {
+    "name" : "Recipes",
+    "description" : "Published recipe search, derived nutrition/cost detail, and pairings"
+  } ],
+  "paths" : {
+    "/api/v1/households/{id}" : {
+      "get" : {
+        "tags" : [ "Households" ],
+        "summary" : "Get a household by ID (enforces household-level access)",
+        "operationId" : "getHousehold",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HouseholdResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "put" : {
+        "tags" : [ "Households" ],
+        "summary" : "Update household name or location",
+        "operationId" : "updateHousehold",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateHouseholdRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HouseholdResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/households/{id}/members/{memberId}" : {
+      "put" : {
+        "tags" : [ "Households" ],
+        "summary" : "Update a household member's display name or age group",
+        "operationId" : "updateMember",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "memberId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateHouseholdMemberRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HouseholdMemberResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "delete" : {
+        "tags" : [ "Households" ],
+        "summary" : "Remove a non-primary member from an owned household",
+        "operationId" : "removeMember",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "memberId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/households/{id}/diet" : {
+      "get" : {
+        "tags" : [ "Dietary" ],
+        "summary" : "Get household dietary setup and preferences",
+        "operationId" : "getHouseholdDiet",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HouseholdDietResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "put" : {
+        "tags" : [ "Dietary" ],
+        "summary" : "Configure member diet profiles, exclusions, allergen tags, and household preferences",
+        "operationId" : "updateHouseholdDiet",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateHouseholdDietRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HouseholdDietResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/budgets/{yearMonth}" : {
+      "get" : {
+        "tags" : [ "Budgets" ],
+        "summary" : "Get monthly budget and ledger balances for a household",
+        "operationId" : "getBudget",
+        "parameters" : [ {
+          "name" : "yearMonth",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "householdId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MonthlyBudgetResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "put" : {
+        "tags" : [ "Budgets" ],
+        "summary" : "Create or update monthly budget for a household",
+        "operationId" : "upsertBudget",
+        "parameters" : [ {
+          "name" : "yearMonth",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "householdId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpsertMonthlyBudgetRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MonthlyBudgetResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans/{id}/swap" : {
+      "post" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "Swap one meal item, re-verify safety, and recalculate groceries and ledger",
+        "operationId" : "swapMealItem",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SwapMealRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MealPlanResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans/{id}/save" : {
+      "post" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "Re-verify safety, save a DRAFT plan, and commit budget ledger allocations",
+        "operationId" : "saveMealPlan",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MealPlanResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans/{id}/confirm-shopping" : {
+      "post" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "Confirm shopping completed and move committed budget to spent",
+        "operationId" : "confirmShopping",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ConfirmShoppingRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MealPlanResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans/generate" : {
+      "post" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "Generate a meal plan using OPTIMIZED (OR-Tools CP-SAT), GREEDY, or AUTO (default with fallback); returns DRAFT or INFEASIBLE (HTTP 200)",
+        "operationId" : "generate",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/GenerateMealPlanRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MealPlanResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/households" : {
+      "get" : {
+        "tags" : [ "Households" ],
+        "summary" : "List households accessible to the authenticated user",
+        "operationId" : "listHouseholds",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/HouseholdResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "post" : {
+        "tags" : [ "Households" ],
+        "summary" : "Create a household owned by the authenticated user",
+        "operationId" : "createHousehold",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CreateHouseholdRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HouseholdResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/households/{id}/members" : {
+      "get" : {
+        "tags" : [ "Households" ],
+        "summary" : "List members of an accessible household",
+        "operationId" : "listMembers",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/HouseholdMemberResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "post" : {
+        "tags" : [ "Households" ],
+        "summary" : "Add a member to an owned household",
+        "operationId" : "addMember",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AddHouseholdMemberRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/HouseholdMemberResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/auth/register" : {
+      "post" : {
+        "tags" : [ "Auth" ],
+        "summary" : "Register a new user account and issue an access token",
+        "operationId" : "register",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login" : {
+      "post" : {
+        "tags" : [ "Auth" ],
+        "summary" : "Authenticate with email and password and issue an access token",
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/me" : {
+      "get" : {
+        "tags" : [ "Users" ],
+        "summary" : "Get current user profile",
+        "operationId" : "getCurrentUser",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserProfileResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/recipes" : {
+      "get" : {
+        "tags" : [ "Recipes" ],
+        "summary" : "Search published recipes with filters and mandatory pagination",
+        "operationId" : "searchRecipes",
+        "parameters" : [ {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "role",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "STAPLE", "DAL_OR_PROTEIN", "SABZI", "SIDE", "BREAKFAST_MAIN", "SNACK", "BEVERAGE" ]
+          }
+        }, {
+          "name" : "mealType",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+          }
+        }, {
+          "name" : "cuisine",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "maxMinutes",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          }
+        }, {
+          "name" : "maxSpice",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 5,
+            "minimum" : 1
+          }
+        }, {
+          "name" : "includeIngredient",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "excludeIngredient",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0,
+            "minimum" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 20,
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PagedResponseRecipeSummaryResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/recipes/{id}" : {
+      "get" : {
+        "tags" : [ "Recipes" ],
+        "summary" : "Get published recipe detail with ingredients, steps, nutrition, cost range, and pairings",
+        "operationId" : "getRecipeDetail",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "location",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "asOfDate",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RecipeDetailResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/recipes/{id}/pairings" : {
+      "get" : {
+        "tags" : [ "Recipes" ],
+        "summary" : "List published pairing suggestions for a published recipe",
+        "operationId" : "getRecipePairings",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RecipePairingResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/prices" : {
+      "get" : {
+        "tags" : [ "Prices" ],
+        "summary" : "Get planning price for an ingredient with source, range, age, and confidence",
+        "operationId" : "getPlanningPrice",
+        "parameters" : [ {
+          "name" : "ingredientId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "location",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "asOfDate",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PlanningPriceResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans" : {
+      "get" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "List non-deleted meal plans for a household, optionally overlapping yyyy-MM",
+        "operationId" : "listMealPlans",
+        "parameters" : [ {
+          "name" : "householdId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "month",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MealPlanSummaryResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans/{id}" : {
+      "get" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "Get a meal plan by ID",
+        "operationId" : "getMealPlan",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MealPlanResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      },
+      "delete" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "Delete a DRAFT or SAVED meal plan and reverse any committed budget",
+        "operationId" : "deleteMealPlan",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans/{id}/items/{itemId}/swap-candidates" : {
+      "get" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "List rule-engine-approved alternative recipes and full-basket cost deltas for swapping an item",
+        "operationId" : "getSwapCandidates",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "itemId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SwapCandidatesResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/meal-plans/{id}/grocery-list" : {
+      "get" : {
+        "tags" : [ "Meal Plans" ],
+        "summary" : "Get the frozen aggregated grocery list separated into fresh and staple items",
+        "operationId" : "getGroceryList",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/GroceryListResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/ingredients" : {
+      "get" : {
+        "tags" : [ "Ingredients" ],
+        "summary" : "Search ingredients by canonical name or alias",
+        "operationId" : "searchIngredients",
+        "parameters" : [ {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 25,
+            "maximum" : 100,
+            "minimum" : 1
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/IngredientResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/diet-profiles" : {
+      "get" : {
+        "tags" : [ "Dietary" ],
+        "summary" : "List all configured dietary profiles and their rules",
+        "operationId" : "listDietProfiles",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/DietProfileResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/budgets/{yearMonth}/summary" : {
+      "get" : {
+        "tags" : [ "Budgets" ],
+        "summary" : "Get monthly budget summary including staples/fresh shares, spent, committed, remaining, and days left",
+        "operationId" : "getBudgetSummary",
+        "parameters" : [ {
+          "name" : "yearMonth",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "householdId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BudgetSummaryResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    },
+    "/api/v1/budgets/window-preview" : {
+      "get" : {
+        "tags" : [ "Budgets" ],
+        "summary" : "Preview prorated fresh and total budget allowance for a planning window",
+        "operationId" : "previewWindowBudget",
+        "parameters" : [ {
+          "name" : "householdId",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "startDate",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        }, {
+          "name" : "endDate",
+          "in" : "query",
+          "required" : true,
+          "schema" : {
+            "type" : "string",
+            "format" : "date"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/WindowBudgetPreviewResponse"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Validation or malformed request error",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "401" : {
+            "description" : "Authentication required",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Forbidden household resource",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          },
+          "404" : {
+            "description" : "Resource not found",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiProblemDetail"
+                }
+              }
+            }
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ]
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "UpdateHouseholdRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          },
+          "location" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "name" ]
+      },
+      "HouseholdMemberResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "linkedUserId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "displayName" : {
+            "type" : "string"
+          },
+          "ageGroup" : {
+            "type" : "string",
+            "enum" : [ "CHILD", "TEEN", "ADULT", "SENIOR" ]
+          },
+          "primary" : {
+            "type" : "boolean"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "HouseholdResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "ownerUserId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "members" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/HouseholdMemberResponse"
+            }
+          }
+        }
+      },
+      "UpdateHouseholdMemberRequest" : {
+        "type" : "object",
+        "properties" : {
+          "displayName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 0
+          },
+          "ageGroup" : {
+            "type" : "string",
+            "enum" : [ "CHILD", "TEEN", "ADULT", "SENIOR" ]
+          }
+        },
+        "required" : [ "ageGroup", "displayName" ]
+      },
+      "HouseholdPreferencesInput" : {
+        "type" : "object",
+        "properties" : {
+          "likedCuisines" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "maxSpice" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 5,
+            "minimum" : 1
+          },
+          "maxCookMin" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "equipment" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "plannedSlots" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+            },
+            "minItems" : 1
+          },
+          "maxRepeatsPerWindow" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 14,
+            "minimum" : 1
+          }
+        },
+        "required" : [ "plannedSlots" ]
+      },
+      "MemberDietInput" : {
+        "type" : "object",
+        "properties" : {
+          "memberId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "dietProfileCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "exclusions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MemberExclusionInput"
+            }
+          },
+          "allergenTags" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        },
+        "required" : [ "memberId" ]
+      },
+      "MemberExclusionInput" : {
+        "type" : "object",
+        "properties" : {
+          "ingredientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "ALLERGY", "INTOLERANCE", "DISLIKE" ]
+          },
+          "strictDislike" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "ingredientId", "kind" ]
+      },
+      "UpdateHouseholdDietRequest" : {
+        "type" : "object",
+        "properties" : {
+          "memberDiets" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MemberDietInput"
+            }
+          },
+          "preferences" : {
+            "$ref" : "#/components/schemas/HouseholdPreferencesInput"
+          }
+        }
+      },
+      "ExclusionSummary" : {
+        "type" : "object",
+        "properties" : {
+          "ingredientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ingredientName" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string",
+            "enum" : [ "ALLERGY", "INTOLERANCE", "DISLIKE" ]
+          },
+          "strictDislike" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "HouseholdDietResponse" : {
+        "type" : "object",
+        "properties" : {
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "members" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MemberDietSummary"
+            }
+          },
+          "preferences" : {
+            "$ref" : "#/components/schemas/PreferencesSummary"
+          }
+        }
+      },
+      "MemberDietSummary" : {
+        "type" : "object",
+        "properties" : {
+          "memberId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "displayName" : {
+            "type" : "string"
+          },
+          "dietProfileCodes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "exclusions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ExclusionSummary"
+            }
+          },
+          "allergenTags" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "PreferencesSummary" : {
+        "type" : "object",
+        "properties" : {
+          "likedCuisines" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "maxSpice" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "maxCookMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "equipment" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "plannedSlots" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+            }
+          },
+          "maxRepeatsPerWindow" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "UpsertMonthlyBudgetRequest" : {
+        "type" : "object",
+        "properties" : {
+          "totalPaise" : {
+            "type" : "integer",
+            "format" : "int64",
+            "exclusiveMinimum" : 0
+          },
+          "staplesSharePct" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 100,
+            "minimum" : 0
+          }
+        },
+        "required" : [ "totalPaise" ]
+      },
+      "MonthlyBudgetResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "month" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "totalPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesSharePct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "monthlyFreshAllocationPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "monthlyStaplesAllocationPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "spentPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "committedPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "remainingPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "remainingFreshPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "remainingStaplesPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "SwapMealRequest" : {
+        "type" : "object",
+        "properties" : {
+          "planItemId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "preferredRecipeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "planItemId" ]
+      },
+      "DailyCostDto" : {
+        "type" : "object",
+        "properties" : {
+          "planDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "estConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "costRangeLowPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "costRangeHighPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "anyMissingPrice" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "InfeasibilityReport" : {
+        "type" : "object",
+        "properties" : {
+          "shortfallPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "shortfallRupees" : {
+            "type" : "number"
+          },
+          "unfillableSlots" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "bottlenecks" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RoleBottleneck"
+            }
+          },
+          "bindingConstraints" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "suggestedFixes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "MealPlanItemDto" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "planDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "slot" : {
+            "type" : "string",
+            "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "STAPLE", "DAL_OR_PROTEIN", "SABZI", "SIDE", "BREAKFAST_MAIN", "SNACK", "BEVERAGE" ]
+          },
+          "recipeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "recipeSlug" : {
+            "type" : "string"
+          },
+          "recipeName" : {
+            "type" : "string"
+          },
+          "cuisine" : {
+            "type" : "string"
+          },
+          "servings" : {
+            "type" : "number"
+          },
+          "leftover" : {
+            "type" : "boolean"
+          },
+          "cookMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "spiceLevel" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "allergenDataComplete" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "MealPlanResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "SAVED", "CONFIRMED_SHOPPED", "REPLACED", "DELETED", "INFEASIBLE" ]
+          },
+          "algorithmVersion" : {
+            "type" : "string"
+          },
+          "algorithmUsed" : {
+            "type" : "string",
+            "enum" : [ "GREEDY", "OPTIMIZED", "AUTO", "GREEDY_FALLBACK" ]
+          },
+          "solverStatus" : {
+            "type" : "string"
+          },
+          "objective" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "gapPercent" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "runtimeMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "greedyCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "windowBudgetPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshBudgetPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "estConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "purchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "estConsumptionCostRangeLowPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "estConsumptionCostRangeHighPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "anyMissingPrice" : {
+            "type" : "boolean"
+          },
+          "dailyCosts" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DailyCostDto"
+            }
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MealPlanItemDto"
+            }
+          },
+          "bottlenecks" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RoleBottleneck"
+            }
+          },
+          "infeasibility" : {
+            "$ref" : "#/components/schemas/InfeasibilityReport"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "RoleBottleneck" : {
+        "type" : "object",
+        "properties" : {
+          "role" : {
+            "type" : "string",
+            "enum" : [ "STAPLE", "DAL_OR_PROTEIN", "SABZI", "SIDE", "BREAKFAST_MAIN", "SNACK", "BEVERAGE" ]
+          },
+          "eligibleCount" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "topBottleneckCauses" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "suggestion" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ConfirmShoppingRequest" : {
+        "type" : "object",
+        "properties" : {
+          "actualSpentPaise" : {
+            "type" : "integer",
+            "format" : "int64",
+            "minimum" : 0
+          }
+        }
+      },
+      "AlreadyHaveItem" : {
+        "type" : "object",
+        "properties" : {
+          "ingredientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "qtyG" : {
+            "type" : "number",
+            "exclusiveMinimum" : 0
+          }
+        },
+        "required" : [ "ingredientId", "qtyG" ]
+      },
+      "ConstraintsOverride" : {
+        "type" : "object",
+        "properties" : {
+          "likedCuisines" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "maxSpice" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 5,
+            "minimum" : 1
+          },
+          "maxCookMin" : {
+            "type" : "integer",
+            "format" : "int32",
+            "minimum" : 1
+          },
+          "equipment" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "maxRepeatsPerWindow" : {
+            "type" : "integer",
+            "format" : "int32",
+            "maximum" : 31,
+            "minimum" : 1
+          }
+        }
+      },
+      "GenerateMealPlanRequest" : {
+        "type" : "object",
+        "properties" : {
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "slots" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+            }
+          },
+          "constraints" : {
+            "$ref" : "#/components/schemas/ConstraintsOverride"
+          },
+          "alreadyHave" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AlreadyHaveItem"
+            }
+          },
+          "location" : {
+            "type" : "string"
+          },
+          "asOfDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "seed" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "algorithm" : {
+            "type" : "string",
+            "enum" : [ "GREEDY", "OPTIMIZED", "AUTO", "GREEDY_FALLBACK" ]
+          }
+        },
+        "required" : [ "endDate", "householdId", "startDate" ]
+      },
+      "CreateHouseholdRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 2
+          },
+          "location" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "name" ]
+      },
+      "AddHouseholdMemberRequest" : {
+        "type" : "object",
+        "properties" : {
+          "displayName" : {
+            "type" : "string",
+            "maxLength" : 100,
+            "minLength" : 1
+          },
+          "ageGroup" : {
+            "type" : "string",
+            "enum" : [ "CHILD", "TEEN", "ADULT", "SENIOR" ]
+          },
+          "primary" : {
+            "type" : "boolean"
+          },
+          "linkCurrentUser" : {
+            "type" : "boolean"
+          }
+        },
+        "required" : [ "displayName" ]
+      },
+      "RegisterRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 255,
+            "minLength" : 0
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 72,
+            "minLength" : 8
+          },
+          "fullName" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 2
+          }
+        },
+        "required" : [ "email", "fullName", "password" ]
+      },
+      "AuthResponse" : {
+        "type" : "object",
+        "properties" : {
+          "accessToken" : {
+            "type" : "string"
+          },
+          "tokenType" : {
+            "type" : "string"
+          },
+          "expiresInSeconds" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "user" : {
+            "$ref" : "#/components/schemas/UserProfileResponse"
+          }
+        }
+      },
+      "UserProfileResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "LoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "email", "password" ]
+      },
+      "PagedResponseRecipeSummaryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "content" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RecipeSummaryResponse"
+            }
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalElements" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPages" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "RecipeSummaryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "STAPLE", "DAL_OR_PROTEIN", "SABZI", "SIDE", "BREAKFAST_MAIN", "SNACK", "BEVERAGE" ]
+          },
+          "mealTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+            }
+          },
+          "cuisine" : {
+            "type" : "string"
+          },
+          "region" : {
+            "type" : "string"
+          },
+          "prepMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "cookMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "baseServings" : {
+            "type" : "number"
+          },
+          "spiceLevel" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "batchFriendly" : {
+            "type" : "boolean"
+          },
+          "leftoverOk" : {
+            "type" : "boolean"
+          },
+          "allergenDataComplete" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "IngredientLineResponse" : {
+        "type" : "object",
+        "properties" : {
+          "ingredientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ingredientName" : {
+            "type" : "string"
+          },
+          "qtyG" : {
+            "type" : "number"
+          },
+          "originalQty" : {
+            "type" : "number"
+          },
+          "originalUnit" : {
+            "type" : "string"
+          },
+          "scalingType" : {
+            "type" : "string",
+            "enum" : [ "LINEAR", "SUBLINEAR" ]
+          },
+          "optional" : {
+            "type" : "boolean"
+          },
+          "prepNote" : {
+            "type" : "string"
+          }
+        }
+      },
+      "NutrientValue" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "unit" : {
+            "type" : "string"
+          },
+          "perServingAmount" : {
+            "type" : "number"
+          }
+        }
+      },
+      "RecipeCostSummary" : {
+        "type" : "object",
+        "properties" : {
+          "asOfDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "estimatedCostPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "rangeLowPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "rangeHighPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "weakestConfidence" : {
+            "type" : "string",
+            "enum" : [ "HIGH", "MEDIUM", "LOW", "NONE" ]
+          },
+          "missingPriceIngredients" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "warning" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RecipeDetailResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "STAPLE", "DAL_OR_PROTEIN", "SABZI", "SIDE", "BREAKFAST_MAIN", "SNACK", "BEVERAGE" ]
+          },
+          "mealTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+            }
+          },
+          "cuisine" : {
+            "type" : "string"
+          },
+          "region" : {
+            "type" : "string"
+          },
+          "prepMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "cookMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "baseServings" : {
+            "type" : "number"
+          },
+          "spiceLevel" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "methods" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "equipment" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "batchFriendly" : {
+            "type" : "boolean"
+          },
+          "leftoverOk" : {
+            "type" : "boolean"
+          },
+          "sourceNote" : {
+            "type" : "string"
+          },
+          "ingredients" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/IngredientLineResponse"
+            }
+          },
+          "steps" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/StepResponse"
+            }
+          },
+          "nutrition" : {
+            "$ref" : "#/components/schemas/RecipeNutritionSummary"
+          },
+          "cost" : {
+            "$ref" : "#/components/schemas/RecipeCostSummary"
+          },
+          "dietInfo" : {
+            "$ref" : "#/components/schemas/RecipeDietMetadata"
+          },
+          "pairings" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/RecipePairingResponse"
+            }
+          },
+          "warnings" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "RecipeDietMetadata" : {
+        "type" : "object",
+        "properties" : {
+          "ingredientCategories" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string",
+              "enum" : [ "GRAIN", "PULSE_DAL", "VEGETABLE", "FRUIT", "DAIRY", "EGG_MEAT_FISH", "OIL_FAT", "SPICE_HERB", "NUT_SEED", "SWEETENER_CONDIMENT", "BEVERAGE", "BAKERY_PACKAGED" ]
+            }
+          },
+          "allergenTags" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "allergenDataComplete" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "RecipeNutritionSummary" : {
+        "type" : "object",
+        "properties" : {
+          "perServingNutrients" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/NutrientValue"
+            }
+          },
+          "coveragePct" : {
+            "type" : "number"
+          },
+          "missingNutritionIngredients" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "basisNote" : {
+            "type" : "string"
+          },
+          "warning" : {
+            "type" : "string"
+          }
+        }
+      },
+      "RecipePairingResponse" : {
+        "type" : "object",
+        "properties" : {
+          "recipeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "slug" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "STAPLE", "DAL_OR_PROTEIN", "SABZI", "SIDE", "BREAKFAST_MAIN", "SNACK", "BEVERAGE" ]
+          },
+          "cuisine" : {
+            "type" : "string"
+          },
+          "score" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "note" : {
+            "type" : "string"
+          }
+        }
+      },
+      "StepResponse" : {
+        "type" : "object",
+        "properties" : {
+          "stepNo" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "instruction" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PlanningPriceResponse" : {
+        "type" : "object",
+        "properties" : {
+          "ingredientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ingredientName" : {
+            "type" : "string"
+          },
+          "requestedLocationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "matchedLocationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "asOfDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "pricePerKgPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "rangeLowPaisePerKg" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "rangeHighPaisePerKg" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "sourceType" : {
+            "type" : "string",
+            "enum" : [ "GOVT_RETAIL", "VENDOR_VERIFIED", "MANUAL", "MANDI_ADJUSTED", "USER_ENTERED", "CATEGORY_MEDIAN_FALLBACK" ]
+          },
+          "locationScope" : {
+            "type" : "string",
+            "enum" : [ "DISTRICT", "STATE", "NATIONAL", "CROSS_STATE", "CATEGORY_FALLBACK" ]
+          },
+          "observedAt" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "ageDays" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "confidence" : {
+            "type" : "string",
+            "enum" : [ "HIGH", "MEDIUM", "LOW", "NONE" ]
+          },
+          "priceMissing" : {
+            "type" : "boolean"
+          },
+          "estimatedFromCategory" : {
+            "type" : "boolean"
+          },
+          "note" : {
+            "type" : "string"
+          }
+        }
+      },
+      "MealPlanSummaryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "SAVED", "CONFIRMED_SHOPPED", "REPLACED", "DELETED", "INFEASIBLE" ]
+          },
+          "algorithmVersion" : {
+            "type" : "string"
+          },
+          "windowBudgetPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshBudgetPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "estConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "purchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "SwapCandidateDto" : {
+        "type" : "object",
+        "properties" : {
+          "recipeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "recipeSlug" : {
+            "type" : "string"
+          },
+          "recipeName" : {
+            "type" : "string"
+          },
+          "cuisine" : {
+            "type" : "string"
+          },
+          "prepMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "cookMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "spiceLevel" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "batchFriendly" : {
+            "type" : "boolean"
+          },
+          "leftoverOk" : {
+            "type" : "boolean"
+          },
+          "allergenDataComplete" : {
+            "type" : "boolean"
+          },
+          "preferenceScore" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "newConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "costDeltaPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "newPurchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "purchaseCostDeltaPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "withinBudget" : {
+            "type" : "boolean"
+          },
+          "exceedsBudgetByPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "missingPrice" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SwapCandidatesResponse" : {
+        "type" : "object",
+        "properties" : {
+          "planId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "planItemId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "planDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "slot" : {
+            "type" : "string",
+            "enum" : [ "BREAKFAST", "LUNCH", "DINNER", "SNACK" ]
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "STAPLE", "DAL_OR_PROTEIN", "SABZI", "SIDE", "BREAKFAST_MAIN", "SNACK", "BEVERAGE" ]
+          },
+          "currentRecipeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "currentRecipeName" : {
+            "type" : "string"
+          },
+          "currentConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "currentPurchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "candidates" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SwapCandidateDto"
+            }
+          }
+        }
+      },
+      "GroceryItemDto" : {
+        "type" : "object",
+        "properties" : {
+          "ingredientId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "ingredientName" : {
+            "type" : "string"
+          },
+          "qtyNeededG" : {
+            "type" : "number"
+          },
+          "alreadyHaveG" : {
+            "type" : "number"
+          },
+          "qtyToBuyG" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "packages" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "packageSizeG" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "purchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "consumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "priceRangeLowPurchasePaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "priceRangeHighPurchasePaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "priceRangeLowConsumptionPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "priceRangeHighConsumptionPaise" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "priceSource" : {
+            "type" : "string",
+            "enum" : [ "GOVT_RETAIL", "VENDOR_VERIFIED", "MANUAL", "MANDI_ADJUSTED", "USER_ENTERED", "CATEGORY_MEDIAN_FALLBACK" ]
+          },
+          "priceMissing" : {
+            "type" : "boolean"
+          },
+          "confidence" : {
+            "type" : "string",
+            "enum" : [ "HIGH", "MEDIUM", "LOW", "NONE" ]
+          },
+          "staple" : {
+            "type" : "boolean"
+          },
+          "looseAssumed" : {
+            "type" : "boolean"
+          },
+          "excessPerishableWarning" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "GroceryListResponse" : {
+        "type" : "object",
+        "properties" : {
+          "planId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalConsumptionCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshPurchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesPurchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPurchaseCostPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalConsumptionRangeLowPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalConsumptionRangeHighPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPurchaseRangeLowPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalPurchaseRangeHighPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "anyMissingPrice" : {
+            "type" : "boolean"
+          },
+          "freshItems" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/GroceryItemDto"
+            }
+          },
+          "stapleItems" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/GroceryItemDto"
+            }
+          }
+        }
+      },
+      "IngredientAliasResponse" : {
+        "type" : "object",
+        "properties" : {
+          "alias" : {
+            "type" : "string"
+          },
+          "language" : {
+            "type" : "string"
+          }
+        }
+      },
+      "IngredientResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string",
+            "enum" : [ "GRAIN", "PULSE_DAL", "VEGETABLE", "FRUIT", "DAIRY", "EGG_MEAT_FISH", "OIL_FAT", "SPICE_HERB", "NUT_SEED", "SWEETENER_CONDIMENT", "BEVERAGE", "BAKERY_PACKAGED" ]
+          },
+          "baseUnit" : {
+            "type" : "string",
+            "enum" : [ "GRAM", "MILLILITER" ]
+          },
+          "densityGPerMl" : {
+            "type" : "number"
+          },
+          "edibleYieldPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "staple" : {
+            "type" : "boolean"
+          },
+          "perishable" : {
+            "type" : "boolean"
+          },
+          "shelfLifeDays" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "allergenTags" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "allergenDataComplete" : {
+            "type" : "boolean"
+          },
+          "aliases" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/IngredientAliasResponse"
+            }
+          }
+        }
+      },
+      "DietProfileResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "system" : {
+            "type" : "boolean"
+          },
+          "rules" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/DietRuleDto"
+            }
+          }
+        }
+      },
+      "DietRuleDto" : {
+        "type" : "object",
+        "properties" : {
+          "ruleType" : {
+            "type" : "string",
+            "enum" : [ "EXCLUDE_INGREDIENT", "EXCLUDE_CATEGORY", "EXCLUDE_ALLERGEN_TAG", "EXCLUDE_METHOD" ]
+          },
+          "targetValue" : {
+            "type" : "string"
+          },
+          "note" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BudgetSummaryResponse" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "month" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "yearMonth" : {
+            "type" : "string"
+          },
+          "totalPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesSharePct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "monthlyFreshAllocationPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "monthlyStaplesAllocationPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "spentPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "committedPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "remainingPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshSpentPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshCommittedPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "remainingFreshPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesSpentPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesCommittedPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "remainingStaplesPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "daysInMonth" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "daysElapsed" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "daysLeft" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "dailyRemainingAllowancePaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "WindowBudgetPreviewResponse" : {
+        "type" : "object",
+        "properties" : {
+          "householdId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "endDate" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "windowDays" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "freshBudgetPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staplesBudgetPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "totalBudgetPaise" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "FieldValidationError" : {
+        "properties" : {
+          "field" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ApiProblemDetail" : {
+        "type" : "object",
+        "properties" : {
+          "type" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "instance" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "timestamp" : {
+            "type" : "string"
+          },
+          "fieldErrors" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/FieldValidationError"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "type" : "http",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}

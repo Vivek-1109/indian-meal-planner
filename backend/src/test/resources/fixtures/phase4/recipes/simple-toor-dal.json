@@ -1,0 +1,25 @@
+{
+  "slug": "simple-toor-dal",
+  "name": "Simple Toor Dal",
+  "role": "DAL_OR_PROTEIN",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 10,
+  "cook_min": 20,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["pressure_cook", "tempering"],
+  "equipment": ["pressure_cooker"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "toor dal", "quantity": 200, "unit": "g", "optional": false },
+    { "ingredient": "onion", "quantity": 100, "unit": "g", "optional": false },
+    { "ingredient": "tomato", "quantity": 100, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 12, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 4, "unit": "g", "optional": false }
+  ],
+  "steps": ["Pressure cook washed toor dal.", "Saute onion and tomato with cumin.", "Combine tempering with cooked dal."]
+}
+

@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/meal_planner}
+    username: ${DB_USERNAME:meal_planner}
+    password: ${DB_PASSWORD:change_me_local_postgres_password}
+
+app:
+  jwt:
+    # Local development fallback only; production must set JWT_SECRET explicitly.
+    secret: ${JWT_SECRET:dev-only-change-this-secret-to-32-plus-bytes-key-2026}
+

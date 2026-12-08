@@ -1,0 +1,7 @@
+ingredient_name,store_name,state,district,observed_at,package_qty,package_unit,price_rs,verified,notes
+paneer,Nandini Parlour,Karnataka,Bengaluru,2026-12-04,200,g,92.00,true,Test fixture paneer
+mustard oil,Local Kirana,Karnataka,Bengaluru,2026-12-04,1,ltr,175.00,true,Test fixture oil
+jeera,Local Kirana,Karnataka,Bengaluru,2026-12-04,100,g,68.00,true,Test fixture spice via Hindi alias
+potato,Local Kirana,Karnataka,Bengaluru,2026-12-04,1,kg,36.00,true,Test fixture potato
+unmapped snack,Local Kirana,Karnataka,Bengaluru,2026-12-04,100,g,20.00,true,Unmapped row
+

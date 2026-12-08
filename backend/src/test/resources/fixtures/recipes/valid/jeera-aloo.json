@@ -1,0 +1,31 @@
+{
+  "slug": "jeera-aloo",
+  "name": "Jeera Aloo",
+  "description": "Pan-roasted potatoes tempered with cumin seeds",
+  "role": "SABZI",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "region": "North",
+  "prep_min": 10,
+  "cook_min": 15,
+  "base_servings": 2,
+  "spice_level": 3,
+  "methods": ["saute"],
+  "equipment": ["kadhai"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "source_note": "Test fixture recipe",
+  "ingredients": [
+    { "ingredient": "potato", "quantity": 400, "unit": "g", "optional": false, "prep_note": "cubed" },
+    { "ingredient": "mustard oil", "quantity": 1, "unit": "tbsp", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 1, "unit": "tsp", "optional": false }
+  ],
+  "steps": [
+    "Boil or parboil cubed potatoes until just tender and drain well.",
+    "Heat mustard oil in a kadhai and splutter cumin seeds over medium heat.",
+    "Toss potatoes in the tempered oil until crisp at the edges and serve hot."
+  ],
+  "pairs_with": ["toor-dal-tadka"]
+}
+

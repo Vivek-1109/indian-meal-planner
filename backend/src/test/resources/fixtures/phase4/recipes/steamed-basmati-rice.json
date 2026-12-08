@@ -1,0 +1,22 @@
+{
+  "slug": "steamed-basmati-rice",
+  "name": "Steamed Basmati Rice",
+  "role": "STAPLE",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "Pan Indian",
+  "prep_min": 5,
+  "cook_min": 15,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["boil"],
+  "equipment": ["pan"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "basmati rice", "quantity": 300, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 3, "unit": "g", "optional": false }
+  ],
+  "steps": ["Rinse basmati rice well.", "Simmer in covered pan with water.", "Fluff lightly with cumin."]
+}
+

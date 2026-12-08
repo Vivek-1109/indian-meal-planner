@@ -1,0 +1,26 @@
+name,category,base_unit,density_g_per_ml,edible_yield_pct,is_staple,is_perishable,shelf_life_days,allergen_tags,allergen_data_complete
+whole wheat flour,GRAIN,GRAM,,100,true,false,,,true
+basmati rice,GRAIN,GRAM,,100,true,false,,,true
+semolina,GRAIN,GRAM,,100,true,false,,,true
+rolled oats,GRAIN,GRAM,,100,true,false,,,true
+toor dal,PULSE_DAL,GRAM,,100,true,false,,,true
+moong dal,PULSE_DAL,GRAM,,100,true,false,,,true
+urad dal,PULSE_DAL,GRAM,,100,true,false,,,true
+onion,VEGETABLE,GRAM,,90,false,true,14,,true
+tomato,VEGETABLE,GRAM,,98,false,true,7,,true
+potato,VEGETABLE,GRAM,,85,false,true,21,,true
+spinach,VEGETABLE,GRAM,,85,false,true,3,,true
+okra,VEGETABLE,GRAM,,88,false,true,4,,true
+bottle gourd,VEGETABLE,GRAM,,85,false,true,7,,true
+paneer,DAIRY,GRAM,,100,false,true,5,dairy,true
+curd,DAIRY,GRAM,,100,false,true,5,dairy,true
+egg,EGG_MEAT_FISH,GRAM,,88,false,true,14,egg,true
+chicken,EGG_MEAT_FISH,GRAM,,100,false,true,2,meat,true
+mustard oil,OIL_FAT,MILLILITER,0.9100,100,true,false,,,true
+cumin seeds,SPICE_HERB,GRAM,,100,true,false,,,true
+turmeric powder,SPICE_HERB,GRAM,,100,true,false,,,true
+peanut,NUT_SEED,GRAM,,100,false,false,,peanut,true
+cucumber,VEGETABLE,GRAM,,90,false,true,6,,true
+tea leaves,BEVERAGE,GRAM,,100,true,false,,,true
+jaggery,SWEETENER_CONDIMENT,GRAM,,100,true,false,,,true
+fenugreek leaves,VEGETABLE,GRAM,,80,false,true,3,,false

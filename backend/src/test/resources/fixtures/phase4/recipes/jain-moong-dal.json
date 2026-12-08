@@ -1,0 +1,25 @@
+{
+  "slug": "jain-moong-dal",
+  "name": "Jain Moong Dal",
+  "role": "DAL_OR_PROTEIN",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "Gujarati",
+  "prep_min": 5,
+  "cook_min": 18,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["pressure_cook", "tempering"],
+  "equipment": ["pressure_cooker"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "moong dal", "quantity": 200, "unit": "g", "optional": false },
+    { "ingredient": "tomato", "quantity": 120, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 10, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 4, "unit": "g", "optional": false },
+    { "ingredient": "turmeric powder", "quantity": 3, "unit": "g", "optional": false }
+  ],
+  "steps": ["Wash moong dal and pressure cook with turmeric.", "Heat oil and temper cumin seeds.", "Simmer with chopped tomato until velvety."]
+}
+

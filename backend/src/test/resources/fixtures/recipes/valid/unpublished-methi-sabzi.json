@@ -1,0 +1,31 @@
+{
+  "slug": "unpublished-methi-sabzi",
+  "name": "Aloo Methi Sabzi",
+  "description": "Potatoes sauteed with fenugreek leaves (incomplete allergen fixture)",
+  "role": "SABZI",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "region": "North",
+  "prep_min": 10,
+  "cook_min": 15,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["saute"],
+  "equipment": ["kadhai"],
+  "is_batch_friendly": false,
+  "leftover_ok": true,
+  "author_verified": true,
+  "source_note": "Test fixture incomplete allergen",
+  "ingredients": [
+    { "ingredient": "potato", "quantity": 350, "unit": "g", "optional": false },
+    { "ingredient": "methi", "quantity": 100, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 1, "unit": "tbsp", "optional": false }
+  ],
+  "steps": [
+    "Wash and chop fenugreek leaves thoroughly.",
+    "Heat oil and saute diced potatoes until half cooked.",
+    "Fold in fenugreek leaves and cook uncovered until tender."
+  ],
+  "pairs_with": []
+}
+

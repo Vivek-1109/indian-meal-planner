@@ -1,0 +1,36 @@
+{
+  "slug": "toor-dal-tadka",
+  "name": "Toor Dal Tadka",
+  "description": "Tempered split pigeon peas with onion and tomato",
+  "role": "DAL_OR_PROTEIN",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "region": "North",
+  "prep_min": 10,
+  "cook_min": 20,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["pressure_cook", "tempering"],
+  "equipment": ["pressure_cooker", "tadka_pan"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "source_note": "Test fixture recipe",
+  "ingredients": [
+    { "ingredient": "arhar dal", "quantity": 1, "unit": "cup", "optional": false, "prep_note": "rinsed" },
+    { "ingredient": "pyaz", "quantity": 1, "unit": "piece_medium", "optional": false, "prep_note": "finely chopped" },
+    { "ingredient": "tamatar", "quantity": 1, "unit": "piece_medium", "optional": false, "prep_note": "finely chopped" },
+    { "ingredient": "mustard oil", "quantity": 1, "unit": "tbsp", "optional": false },
+    { "ingredient": "jeera", "quantity": 1, "unit": "tsp", "optional": false }
+  ],
+  "steps": [
+    "Wash the toor dal thoroughly and pressure cook with water until soft.",
+    "Heat mustard oil in a tadka pan and crackle cumin seeds.",
+    "Saute chopped onion and tomato until soft, then pour tempering into the cooked dal."
+  ],
+  "pairs_with": [
+    { "slug": "jeera-aloo", "score": 90, "note": "Weekday lunch pairing" },
+    { "slug": "unpublished-tiny-side", "score": 60, "note": "Should stay hidden while target is unpublished" }
+  ]
+}
+

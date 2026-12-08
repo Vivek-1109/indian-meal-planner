@@ -1,0 +1,26 @@
+ingredient_name,store_name,state,district,observed_at,package_qty,package_unit,price_rs,verified,notes
+whole wheat flour,Kirana,Karnataka,Bengaluru,2026-12-01,5,kg,225.00,true,fixture
+basmati rice,Kirana,Karnataka,Bengaluru,2026-12-01,1,kg,95.00,true,fixture
+semolina,Kirana,Karnataka,Bengaluru,2026-12-01,500,g,32.00,true,fixture
+rolled oats,Kirana,Karnataka,Bengaluru,2026-12-01,500,g,90.00,true,fixture
+toor dal,Kirana,Karnataka,Bengaluru,2026-12-01,500,g,80.00,true,fixture
+moong dal,Kirana,Karnataka,Bengaluru,2026-12-01,500,g,70.00,true,fixture
+urad dal,Kirana,Karnataka,Bengaluru,2026-12-01,500,g,85.00,true,fixture
+onion,Store,Karnataka,Bengaluru,2026-12-01,1,kg,40.00,true,fixture
+tomato,Store,Karnataka,Bengaluru,2026-12-01,1,kg,45.00,true,fixture
+potato,Store,Karnataka,Bengaluru,2026-12-01,1,kg,35.00,true,fixture
+spinach,Store,Karnataka,Bengaluru,2026-12-01,250,g,25.00,true,fixture
+okra,Store,Karnataka,Bengaluru,2026-12-01,500,g,35.00,true,fixture
+bottle gourd,Store,Karnataka,Bengaluru,2026-12-01,500,g,25.00,true,fixture
+paneer,Nandini,Karnataka,Bengaluru,2026-12-01,200,g,92.00,true,fixture
+curd,Nandini,Karnataka,Bengaluru,2026-12-01,500,g,35.00,true,fixture
+egg,Store,Karnataka,Bengaluru,2026-12-01,300,g,42.00,true,fixture
+chicken,Store,Karnataka,Bengaluru,2026-12-01,500,g,140.00,true,fixture
+mustard oil,Kirana,Karnataka,Bengaluru,2026-12-01,1,ltr,175.00,true,fixture
+cumin seeds,Kirana,Karnataka,Bengaluru,2026-12-01,100,g,68.00,true,fixture
+turmeric powder,Kirana,Karnataka,Bengaluru,2026-12-01,100,g,38.00,true,fixture
+peanut,Kirana,Karnataka,Bengaluru,2026-12-01,250,g,45.00,true,fixture
+cucumber,Store,Karnataka,Bengaluru,2026-12-01,500,g,25.00,true,fixture
+tea leaves,Kirana,Karnataka,Bengaluru,2026-12-01,250,g,120.00,true,fixture
+jaggery,Kirana,Karnataka,Bengaluru,2026-12-01,500,g,45.00,true,fixture
+fenugreek leaves,Store,Karnataka,Bengaluru,2026-12-01,250,g,25.00,true,fixture

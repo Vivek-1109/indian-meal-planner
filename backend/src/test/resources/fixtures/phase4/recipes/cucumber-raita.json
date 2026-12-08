@@ -1,0 +1,23 @@
+{
+  "slug": "cucumber-raita",
+  "name": "Cucumber Curd Raita",
+  "role": "SIDE",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 5,
+  "cook_min": 0,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["mix"],
+  "equipment": ["bowl"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "curd", "quantity": 200, "unit": "g", "optional": false },
+    { "ingredient": "cucumber", "quantity": 100, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 2, "unit": "g", "optional": false }
+  ],
+  "steps": ["Whisk curd until smooth.", "Fold in grated cucumber.", "Sprinkle roasted cumin."]
+}
+

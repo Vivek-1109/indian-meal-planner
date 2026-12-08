@@ -1,0 +1,24 @@
+{
+  "slug": "chicken-curry",
+  "name": "Homestyle Chicken Curry",
+  "role": "DAL_OR_PROTEIN",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 15,
+  "cook_min": 30,
+  "base_servings": 2,
+  "spice_level": 4,
+  "methods": ["saute", "simmer"],
+  "equipment": ["pan"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "chicken", "quantity": 400, "unit": "g", "optional": false },
+    { "ingredient": "onion", "quantity": 100, "unit": "g", "optional": false },
+    { "ingredient": "tomato", "quantity": 100, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 15, "unit": "g", "optional": false }
+  ],
+  "steps": ["Saute onions until golden.", "Cook tomatoes and spices into masala.", "Simmer chicken pieces until tender."]
+}
+

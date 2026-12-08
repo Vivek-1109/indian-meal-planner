@@ -1,0 +1,22 @@
+{
+  "slug": "fermented-idli",
+  "name": "Steamed Fermented Idli",
+  "role": "BREAKFAST_MAIN",
+  "meal_types": ["BREAKFAST"],
+  "cuisine": "South Indian",
+  "prep_min": 15,
+  "cook_min": 12,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["ferment", "steam"],
+  "equipment": ["steamer"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "basmati rice", "quantity": 220, "unit": "g", "optional": false },
+    { "ingredient": "urad dal", "quantity": 100, "unit": "g", "optional": false }
+  ],
+  "steps": ["Soak and grind rice and urad dal.", "Ferment batter overnight.", "Steam in idli moulds until fluffy."]
+}
+

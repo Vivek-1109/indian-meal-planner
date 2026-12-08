@@ -1,0 +1,33 @@
+{
+  "slug": "savory-oats-upma",
+  "name": "Savory Oats Upma",
+  "description": "Quick weekday breakfast oats cooked with onion and tomato",
+  "role": "BREAKFAST_MAIN",
+  "meal_types": ["BREAKFAST"],
+  "cuisine": "South Indian",
+  "region": "South",
+  "prep_min": 5,
+  "cook_min": 12,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["saute", "simmer"],
+  "equipment": ["pan"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "source_note": "Test fixture recipe",
+  "ingredients": [
+    { "ingredient": "rolled oats", "quantity": 180, "unit": "g", "optional": false },
+    { "ingredient": "onion", "quantity": 1, "unit": "piece_medium", "optional": false, "prep_note": "sliced" },
+    { "ingredient": "tomato", "quantity": 1, "unit": "piece_medium", "optional": false, "prep_note": "chopped" },
+    { "ingredient": "mustard oil", "quantity": 1, "unit": "tbsp", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 1, "unit": "tsp", "optional": false }
+  ],
+  "steps": [
+    "Dry roast rolled oats lightly in a pan for two minutes and set aside.",
+    "Saute cumin, onion, and tomato in mustard oil until soft.",
+    "Add warm water and roasted oats, cover, and simmer until absorbed."
+  ],
+  "pairs_with": []
+}
+

@@ -1,0 +1,30 @@
+{
+  "slug": "bad-unknown-ingredient",
+  "name": "Bad Unknown Recipe",
+  "description": "Should trigger atomic rollback",
+  "role": "SABZI",
+  "meal_types": ["LUNCH"],
+  "cuisine": "North Indian",
+  "region": "North",
+  "prep_min": 5,
+  "cook_min": 10,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["saute"],
+  "equipment": ["pan"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "source_note": "Invalid fixture",
+  "ingredients": [
+    { "ingredient": "potato", "quantity": 300, "unit": "g", "optional": false },
+    { "ingredient": "mystery masala", "quantity": 5, "unit": "g", "optional": false }
+  ],
+  "steps": [
+    "Prepare ingredients.",
+    "Cook potatoes.",
+    "Finish with spice."
+  ],
+  "pairs_with": []
+}
+

@@ -1,0 +1,24 @@
+{
+  "slug": "bhindi-masala",
+  "name": "Bhindi Masala",
+  "role": "SABZI",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 10,
+  "cook_min": 15,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["saute"],
+  "equipment": ["pan"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "okra", "quantity": 400, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 12, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 3, "unit": "g", "optional": false },
+    { "ingredient": "turmeric powder", "quantity": 3, "unit": "g", "optional": false }
+  ],
+  "steps": ["Wash, dry, and chop okra.", "Saute cumin and turmeric in oil.", "Cook okra uncovered until crisp."]
+}
+

@@ -1,0 +1,30 @@
+{
+  "slug": "rollback-canary",
+  "name": "Rollback Canary",
+  "description": "Valid file inside invalid batch to verify nothing is half-saved",
+  "role": "SABZI",
+  "meal_types": ["LUNCH"],
+  "cuisine": "North Indian",
+  "region": "North",
+  "prep_min": 5,
+  "cook_min": 10,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["saute"],
+  "equipment": ["pan"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "source_note": "Rollback canary fixture",
+  "ingredients": [
+    { "ingredient": "potato", "quantity": 400, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 1, "unit": "tbsp", "optional": false }
+  ],
+  "steps": [
+    "Dice potatoes evenly.",
+    "Heat mustard oil in pan.",
+    "Saute potatoes until cooked."
+  ],
+  "pairs_with": []
+}
+

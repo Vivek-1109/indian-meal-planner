@@ -1,0 +1,24 @@
+{
+  "slug": "palak-paneer",
+  "name": "Palak Paneer",
+  "role": "SABZI",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 15,
+  "cook_min": 20,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["blanch", "simmer"],
+  "equipment": ["pan", "mixer"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "spinach", "quantity": 300, "unit": "g", "optional": false },
+    { "ingredient": "paneer", "quantity": 200, "unit": "g", "optional": false },
+    { "ingredient": "onion", "quantity": 80, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 12, "unit": "g", "optional": false }
+  ],
+  "steps": ["Blanch and puree spinach.", "Saute onion and fold in puree.", "Simmer paneer cubes for five minutes."]
+}
+

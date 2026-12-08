@@ -1,0 +1,23 @@
+{
+  "slug": "jeera-rice",
+  "name": "Jeera Rice",
+  "role": "STAPLE",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 5,
+  "cook_min": 18,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["tempering", "simmer"],
+  "equipment": ["pan"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "basmati rice", "quantity": 300, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 8, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 5, "unit": "g", "optional": false }
+  ],
+  "steps": ["Rinse and soak basmati rice briefly.", "Temper cumin seeds in oil in a pan.", "Add rice and water, cover, and simmer until fluffy."]
+}
+

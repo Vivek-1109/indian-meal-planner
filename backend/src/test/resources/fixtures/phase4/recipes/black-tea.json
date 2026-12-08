@@ -1,0 +1,21 @@
+{
+  "slug": "black-tea",
+  "name": "Jaggery Black Tea",
+  "role": "BEVERAGE",
+  "meal_types": ["BREAKFAST", "SNACK"],
+  "cuisine": "Pan Indian",
+  "prep_min": 2,
+  "cook_min": 5,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["boil"],
+  "equipment": ["pan"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "tea leaves", "quantity": 10, "unit": "g", "optional": false },
+    { "ingredient": "jaggery", "quantity": 30, "unit": "g", "optional": false }
+  ],
+  "steps": ["Boil water in saucepan.", "Steep tea leaves for three minutes.", "Dissolve jaggery and strain."]
+}

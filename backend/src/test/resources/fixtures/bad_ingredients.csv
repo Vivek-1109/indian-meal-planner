@@ -1,0 +1,3 @@
+name,category,base_unit,density_g_per_ml,edible_yield_pct,is_staple,is_perishable,shelf_life_days,allergen_tags,allergen_data_complete
+broken liquid,OIL_FAT,MILLILITER,,100,true,false,,,true
+

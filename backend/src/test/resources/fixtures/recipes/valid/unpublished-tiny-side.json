@@ -1,0 +1,30 @@
+{
+  "slug": "unpublished-tiny-side",
+  "name": "Tiny Garnish Side",
+  "description": "Weight outlier fixture",
+  "role": "SIDE",
+  "meal_types": ["LUNCH"],
+  "cuisine": "North Indian",
+  "region": "North",
+  "prep_min": 5,
+  "cook_min": 0,
+  "base_servings": 2,
+  "spice_level": 1,
+  "methods": ["mix"],
+  "equipment": ["bowl"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "source_note": "Test fixture weight outlier",
+  "ingredients": [
+    { "ingredient": "onion", "quantity": 10, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 1, "unit": "tsp", "optional": false }
+  ],
+  "steps": [
+    "Finely mince a tiny amount of onion.",
+    "Roast cumin seeds lightly and crush.",
+    "Toss together right before serving."
+  ],
+  "pairs_with": []
+}
+

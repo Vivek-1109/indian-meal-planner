@@ -1,0 +1,22 @@
+{
+  "slug": "peanut-chutney-snack",
+  "name": "Roasted Peanut Salad",
+  "role": "SNACK",
+  "meal_types": ["SNACK"],
+  "cuisine": "South Indian",
+  "prep_min": 5,
+  "cook_min": 5,
+  "base_servings": 2,
+  "spice_level": 2,
+  "methods": ["roast", "mix"],
+  "equipment": ["pan"],
+  "is_batch_friendly": false,
+  "leftover_ok": false,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "peanut", "quantity": 120, "unit": "g", "optional": false },
+    { "ingredient": "cucumber", "quantity": 100, "unit": "g", "optional": false }
+  ],
+  "steps": ["Dry roast peanuts until crunchy.", "Dice cucumber finely.", "Toss together before serving."]
+}
+

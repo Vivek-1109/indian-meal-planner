@@ -1,0 +1,23 @@
+{
+  "slug": "jeera-aloo-sabzi",
+  "name": "Jeera Aloo",
+  "role": "SABZI",
+  "meal_types": ["LUNCH", "DINNER"],
+  "cuisine": "North Indian",
+  "prep_min": 10,
+  "cook_min": 15,
+  "base_servings": 2,
+  "spice_level": 3,
+  "methods": ["saute"],
+  "equipment": ["pan"],
+  "is_batch_friendly": true,
+  "leftover_ok": true,
+  "author_verified": true,
+  "ingredients": [
+    { "ingredient": "potato", "quantity": 400, "unit": "g", "optional": false },
+    { "ingredient": "mustard oil", "quantity": 12, "unit": "g", "optional": false },
+    { "ingredient": "cumin seeds", "quantity": 4, "unit": "g", "optional": false }
+  ],
+  "steps": ["Boil and dice potatoes.", "Splutter cumin in mustard oil.", "Roast potatoes until golden."]
+}
+
